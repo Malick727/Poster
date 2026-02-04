@@ -1,0 +1,153 @@
+\documentclass[a0paper,portrait]{baposter}
+
+\usepackage{wrapfig}
+\usepackage{lmodern}
+\usepackage{lipsum,graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage{fontawesome} % Note: Changed from fontawesome7 to fontawesome for standard compatibility
+\usepackage{amsmath, amssymb, array, color, soul, stmaryrd, tikz, tabularx, multirow, makecell, colortbl, etoolbox, booktabs, caption, subcaption, adjustbox, afterpage, nicefrac, pgfplots, xparse, pdflscape, mathtools, IEEEtrantools}
+\selectcolormodel{cmyk}
+
+\graphicspath{{figures/}}
+
+\newcommand{\compresslist}{%
+\setlength{\itemsep}{0pt}%
+\setlength{\parskip}{1pt}%
+\setlength{\parsep}{0pt}%
+}
+\usepackage[dvipsnames]{xcolor}
+
+\usetikzlibrary{positioning,shadows}
+
+\tikzset{line/.style={draw,rectangle,minimum width=2.5cm,minimum height=1cm}}
+\tikzset{wks/.style={draw,rounded corners,rectangle,minimum width=.5cm,minimum height=.8cm,dashed,gray}}
+\tikzset{stock/.style={draw,gray,fill=lightgray!20,rectangle,minimum width=.8cm,minimum height=1cm}}
+\tikzset{task/.style={draw,gray,fill=lightgray!20,rectangle,minimum width=.3cm,minimum height=.1cm,anchor=west}}
+
+\newenvironment{boenumerate}
+  {\begin{enumerate}\renewcommand\labelenumi{\textbf\theenumi.}}
+  {\end{enumerate}}
+
+\begin{document}
+\definecolor{Mycolor1}{HTML}{00FFFF}
+\definecolor{Mycolor2}{HTML}{008080}
+
+\begin{poster}
+{
+grid=false,
+headerborder=open,
+colspacing=1em,
+bgColorOne=white,
+bgColorTwo=white,
+borderColor=Mycolor1,
+headerColorOne=Mycolor2,
+headerColorTwo=Mycolor2,
+headerFontColor=white,
+boxColorOne=white,
+textborder=rounded,
+eyecatcher=false,
+headerheight=0.11\textheight,
+headershape=rounded,
+headershade=plain,
+headerfont=\Large\textsf,
+linewidth=2pt
+}
+{}
+% TITLE
+{
+\sf\vspace{0.6em}\\
+\textsf{Hybrid Research Techniques for Multi-site and Multi-scale Aircraft Production Problems}
+} 
+% AUTHOR
+{\sf\vspace{0.2em}\\
+Malick Sow\vspace{0.2em}\\
+\small{Airbus, Onera\\ el-hadji-malick.sow@airbus.com}\vspace{0.2em}\\
+Supervisors: Christophe Louat, Guillaume Povéda, Stéphanie Roussel\\
+\vspace{0.2em}
+}
+{\includegraphics[width=.25\linewidth]{Logo_ANITIBleu_COMUE_2025_CMJN.png}}
+
+% 1. INTRODUCTION (Top)
+\headerbox{Introduction}{name=introduction,column=0,row=0, span=3}{
+Distributed production systems have become a cornerstone of modern industry since the early
+21st century. The aviation sector, in particular, has long embraced this paradigm, relying on
+a highly fragmented network of specialized sites. For instance, different parts of an aircraft’s
+fuselage may be manufactured in Toulouse, Rotterdam, or Hamburg. The wings are typically
+produced in Bristol, United Kingdom, while the horizontal and vertical stabilizers are made in
+Spain. These components are then shipped and assembled at one of several Final Assembly Lines
+(FALs) located in Hamburg, Toulouse, India, or the United States (see Figure 1).
+
+This geographical dispersion of production sites is motivated by multiple strategic considera-
+tions : balancing workloads among industrial partners, meeting delivery deadlines more effecti-
+vely, mitigating bottlenecks in the supply chain, and leveraging cost advantages linked to labor,
+
+expertise, or energy.
+}
+
+% 2. PROBLEM OVERVIEW (Directly below Introduction)
+\headerbox{Problem Overview}{name=topicoverview,column=0,span=3,below=introduction}{
+    \vspace{0.4cm}
+    \centering
+    
+    % --- Bloc Gauche : Image Workflow (Sans environnement figure) ---
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Screenshot 2026-02-03 162018.png}
+        \par\vspace{0.2cm}
+        \small \textbf{Figure 1:} Multi-site production workflow and logistics.
+    \end{minipage}
+    \hfill
+    % --- Bloc Droit : Texte Contexte ---
+    \begin{minipage}{0.40\linewidth}
+        \paragraph{Context and challenges}\\
+        frfffrfrfrffrf
+        \
+    \end{minipage}
+
+    \vspace{0.4cm}
+}
+
+% 3. SUB TOPIC 3 (Main content body, Right side)
+\headerbox{Multi-Scale Scheduling}{name=subtopic3,column=1,below=topicoverview,span=2}{
+    \vspace{0.3cm}
+    \centering 
+    \resizebox{0.98\linewidth}{!}{
+    \begin{tikzpicture}
+        \input{tikz-pic.tex}
+    \end{tikzpicture}
+    }
+    \par\vspace{0.2cm}
+ {\small Illustration of scheduling problems at each level} 
+    \vspace{0.3cm}\raggedright
+    The left part of Figure~\ref{fig:high_level} illustrates the high-level scheduling problem. We consider a unique MCA, the wings \faPaperPlane, two candidate Pre-FALs and two candidate FALs for the assembled aircraft \faPlane. Decisions involve: allocations of elements to candidate lines, sequences on the line, and dates for transiting and storage.
+    \vspace{1cm} 
+}
+
+% 4. OBJECTIVES (Left side)
+\headerbox{Problem Objectives}{name=subtopic1,column=0,below=topicoverview,span=1}{
+\begin{itemize}
+    \item Find an allocation of aircraft and their sub-assemblies to the Sites.
+    \item Define sequences of items to process according to the allocation found prior.
+ \end{itemize}
+\vspace{1.2cm}
+}
+
+% 5. CONSTRAINTS (Left side, below objectives)
+\headerbox{Constraints}{name=subtopic2,column=0,below=subtopic1,span=1}{
+In every FAL, there are tasks to schedule with a limited number of workers and resources. This problem is highly dependent on the sequences of products defined for the FAL.
+\vspace{1.5cm}
+}
+
+% 6. PISTES / CONCLUSION (Bottom Left)
+\headerbox{Future Work}{name=conclusion,column=0,below=subtopic3,span=2,above=bottom}{
+Overall conclusions and what's next. We aim to develop hybrid metaheuristics to solve these multi-scale constraints.
+}
+
+% 7. QR CODE (Bottom Right)
+\headerbox{QR Code for Recording}{name=qrcode,column=2,below=subtopic3,span=1,above=bottom}{
+\centering
+QR Code to link to video goes here
+}
+
+\end{poster}
+\end{document}
